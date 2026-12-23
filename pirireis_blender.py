@@ -35,7 +35,8 @@ def mat(name, rgb, metal=0.0, rough=0.55):
 
 COLS = {
     "govde": mat("Govde_siyaha_yakin", (0.011, 0.012, 0.015), rough=0.42), "guverte": mat("Kaymaz_guverte", (0.085, 0.090, 0.100), rough=0.9),
-    "koyu": mat("Siyah", (0.002, 0.002, 0.003), rough=0.7), "cam": mat("Cam_koyu", (0.02, 0.05, 0.09), 0.3, 0.12),
+    "koyu": mat("Siyah", (0.002, 0.002, 0.003), rough=0.7),
+    "cizgi": mat("Kapi_cizgisi", (0.007, 0.008, 0.010), rough=0.55),
     "beyaz": mat("Beyaz", (0.75, 0.75, 0.73)), "bronz": mat("Pervane_bronz", (0.28, 0.15, 0.05), 0.8, 0.4),
     "stand": mat("Stand_ahsap_koyu", (0.16, 0.085, 0.045), rough=0.45), "yazi": mat("Stand_yazi", (0.85, 0.85, 0.83)),
 }

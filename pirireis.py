@@ -4,7 +4,7 @@ Govde koordinatlari metre: u burundan kica, y iskele +, z basincli govde ekseni 
 
 Kullanim: python pirireis.py <klasor>
 """
-import json, os, struct, sys
+import json, math, os, struct, sys
 import numpy as np
 from manifold3d import Manifold, Mesh, CrossSection, OpType, JoinType
 from matplotlib.textpath import TextPath
@@ -15,7 +15,8 @@ LOA = 68.35
 CL = 0.13               # gecme boslugu (her yanda)
 CH = 0.35               # agiz pahi
 U1, U2 = 36.0, 58.0     # govde ek yerleri
-UE = 66.2               # kic konisinin sonu, pervane gobegi buradan baslar
+UE = 66.2               # tekne kesitlerinin sonu
+UK = 66.9               # kic konisinin sonu, pervane gobegi buradan baslar
 DECK = 4.75             # duz guverte
 KEEL = -3.15
 FONT_FILE = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts", "arialbd.ttf")
@@ -136,6 +137,12 @@ def loft(d=0.0, u0=0.0, u1=UE):
     return union(hull(a + b) for a, b in zip(rings, rings[1:]))
 
 
+def kuyruk():
+    """Son kesitten pervane gobegine kadar koni ucu."""
+    son = section(UE)
+    return hull([[X(u), y * K * k, z * K * k] for u, k in ((UE, 1.0), (UK, 0.97)) for y, z in son])
+
+
 def half_width(u, z):
     """z yuksekliginde govdenin yari eni (metre)."""
     hs = section(u)
@@ -201,8 +208,8 @@ GOMME = 2.0                 # yelken guverteye gomulme, mm
 # (u, guverteden yukseklik)
 YPROFIL = [(24.5, -1), (24.5, 0), (25.2, .12), (25.8, .4), (26.35, .85), (26.8, 1.35), (27.2, 2.0), (27.55, 2.7), (27.85, 3.45),
            (28.1, 4.1), (28.35, 4.6), (28.65, 4.93), (29.0, 5.12), (29.5, 5.2),
-           (39.25, 5.2), (39.25, 4.9), (38.72, 4.37), (39.4, 0), (39.4, -1)]
-MASTLAR = [(32.3, 9.6, 0.75), (33.8, 14.2, 0.80), (35.6, 6.2, 0.70)]   # u, boy mm, yaricap mm
+           (38.9, 5.2), (39.02, 5.05), (39.4, 0), (39.4, -1)]
+MASTLAR = [(32.2, 8.0, 0.50), (33.5, 14.2, 0.66), (35.4, 10.4, 1.25), (37.1, 5.0, 0.55)]   # u, boy mm, yaricap mm
 
 DZ, DT = 2.9, 1.2           # bas dumen ekseni (m), kalinlik (mm)
 DU0, DU1 = 14.5, 16.8
@@ -230,6 +237,10 @@ def yelken_ayak(d, z0, z1):
     return grow(c, d).extrude(z1 - z0).translate([0, 0, z0])
 
 
+KAPI = [(28.2, DECK + .15), (29.05, DECK + .15), (29.05, DECK + 1.75), (28.75, DECK + 1.95), (28.5, DECK + 1.95),
+        (28.2, DECK + 1.75)]
+
+
 def yelken():
     zd = Z(DECK)
     top = zd + Z(5.2)
@@ -245,18 +256,26 @@ def yelken():
     y -= box(29.7, 31.3, -0.55, 0.55, (top - 1.6) / K, 12)                 # acik kopru cukuru
     for s in (1, -1):
         kabuk = govde.translate([0, s * 0.3, 0]) - govde.translate([0, -s * 0.45, 0])
-        cam = kabuk ^ side([(28.9, DECK + 3.0), (29.55, DECK + 3.0), (29.55, DECK + 3.5), (28.9, DECK + 3.5)],
-                           *((0, 30) if s > 0 else (-30, 0)))
-        kapi = kabuk ^ side([(28.2, DECK + .15), (29.05, DECK + .15), (29.05, DECK + 1.75), (28.75, DECK + 1.95),
-                             (28.5, DECK + 1.95), (28.2, DECK + 1.75)], *((0, 30) if s > 0 else (-30, 0)))
+        cam = union(kabuk ^ side([(u, DECK + 2.95), (u + .48, DECK + 2.95), (u + .48, DECK + 3.55), (u, DECK + 3.55)],
+                                 *((0, 30) if s > 0 else (-30, 0))) for u in (28.3, 29.0))
+        lamba = kabuk ^ side([(38.35, DECK + 4.35), (38.7, DECK + 4.35), (38.7, DECK + 4.75), (38.35, DECK + 4.75)],
+                             *((0, 30) if s > 0 else (-30, 0)))
+        kapi = kabuk ^ side(KAPI, *((0, 30) if s > 0 else (-30, 0)))
         ek = kabuk ^ box(36.3, 36.45, -5, 5, DECK + .1, DECK + 4.9)
-        y -= union([cam, kapi, ek])
-        boya += [("cam", cam), ("koyu", kapi + ek)]
+        y -= union([cam, lamba, kapi, ek])
+        dip = govde - govde.translate([0, -s * 1.0, 0])                   # pencere dipleri
+        yan = (0, 30) if s > 0 else (-30, 0)
+        camlar = side([(28.2, DECK + 2.9), (29.55, DECK + 2.9), (29.55, DECK + 3.6), (28.2, DECK + 3.6)], *yan)
+        camlar += side([(38.3, DECK + 4.3), (38.75, DECK + 4.3), (38.75, DECK + 4.8), (38.3, DECK + 4.8)], *yan)
+        cizgi = side(KAPI, *yan) + box(36.3, 36.45, *sorted([0, s * 5]), DECK + .1, DECK + 4.9)
+        boya += [("koyu", dip ^ camlar), ("cizgi", dip ^ cizgi)]
     direk = []
     for u, h, r in MASTLAR:
-        direk.append(cylz(u, 0, top - 0.3, top + h, r, max(0.55, r * 0.72)))
+        direk.append(cylz(u, 0, top - 0.3, top + h, r, r if r > 1 else max(0.5, r * 0.75)))
     u, h, r = MASTLAR[1]                                                   # periskop basi
     direk.append(cylz(u, 0, top + h - 4.6, top + h - 4.0, 0.62, 0.85) + cylz(u, 0, top + h - 4.0, top + h - 1.8, 0.85))
+    u, h, r = MASTLAR[2]                                                   # kalin diregin bilezigi
+    direk.append(cylz(u, 0, top + h - 1.6, top + h - 1.4, r, r + 0.2) + cylz(u, 0, top + h - 1.4, top + h, r + 0.2))
     direk = union(direk)
     boya.append(("koyu", direk))
     return merge(y + direk), boya
@@ -269,9 +288,9 @@ def fin(pts_uz=None, pts_uy=None, t=1.4):
 
 
 def kic_dumenleri():
-    ust = fin([(61.3, 0), (UE, 0), (UE, 4.8), (64.2, 4.8), (63.75, 4.55)])
-    alt = fin([(61.5, 0), (UE, 0), (UE, -3.1), (64.0, -3.1), (63.3, -2.4)])
-    yatay = union(fin(pts_uy=[(61.3, 0), (UE, 0), (UE, s * 4.3), (64.1, s * 4.3), (63.55, s * 3.9)], t=1.4)
+    ust = fin([(62.0, 0), (UK, 0), (UK, 4.8), (64.9, 4.8), (64.45, 4.55)])
+    alt = fin([(62.2, 0), (UK, 0), (UK, -3.1), (64.7, -3.1), (64.0, -2.4)])
+    yatay = union(fin(pts_uy=[(62.0, 0), (UK, 0), (UK, s * 4.3), (64.8, s * 4.3), (64.25, s * 3.9)], t=1.4)
                   for s in (1, -1))
     return union([ust, alt, yatay])
 
@@ -361,13 +380,29 @@ def govde():
 
 
 # ------------------------------------------------------------ pervane, kama, stand
+def kanat():
+    """Orak bicimli, yatik tek kanat. Alt kenari gobegin arka ucuyla ayni duzlemde; yuzeyler dikten 40 derece."""
+    rr = np.linspace(1.1, 5.3, 22)
+    halka = []
+    for r in rr:
+        boy = np.interp(r, [1.1, 2.6, 4.0, 4.8, 5.3], [1.9, 2.2, 1.8, 1.2, 0.5])
+        en = np.interp(r, [1.1, 2.6, 4.0, 4.8, 5.3], [1.1, 1.15, 1.05, 0.9, 0.9])
+        supurme = -math.radians(42) * ((r - 1.1) / 4.2) ** 1.6
+        nokta = []
+        for t in (0.0, 0.5, 1.0):
+            a = supurme + t * boy / (r * math.tan(math.radians(50)))
+            nokta += [(t * boy, r * math.cos(b), r * math.sin(b)) for b in (a - en / 2 / r, a + en / 2 / r)]
+        halka.append(nokta)
+    return union(hull(a + b) for a, b in zip(halka, halka[1:]))
+
+
 def pervane():
-    """Genel 7 kanatli pervane. x: X(UE) - gobek boyu .. X(UE)."""
-    x1 = X(UE)
+    """Temsili 7 kanatli pervane. x: X(UK) - gobek boyu .. X(UK)."""
+    x1 = X(UK)
     x0 = X(LOA)
-    hub = Manifold.cylinder(x1 - x0, 1.55, 2.0, 48).rotate([0, 90, 0]).translate([x0, 0, 0])
-    kanat = poly([(-0.65, 1.2), (0.65, 1.2), (1.35, 3.2), (1.45, 4.6), (0.85, 5.4), (0.0, 5.3), (-0.7, 4.4), (-0.75, 2.8)])
-    kanatlar = union(px(kanat.rotate(i * 360 / 7), x0, x0 + 1.2) for i in range(7))
+    hub = Manifold.cylinder(x1 - x0, 1.15, 2.0, 48).rotate([0, 90, 0]).translate([x0, 0, 0])
+    k = kanat()
+    kanatlar = union(k.rotate([i * 360 / 7, 0, 0]) for i in range(7)).translate([x0, 0, 0])
     pim = Manifold.batch_hull([px(PPIM, x1 - 0.01, x1 + PPIM_L - CH), px(grow(PPIM, -CH * 0.7), x1 + PPIM_L - 0.01, x1 + PPIM_L)])
     return hub + kanatlar + pim
 
@@ -437,13 +472,13 @@ def build():
     big = 40.0
     on = g ^ mbox(X(U1), X(-3), -big, big, -big, big)
     arka = g ^ mbox(X(U2), X(U1), -big, big, -big, big)
-    kic = (g ^ mbox(X(UE) - 1, X(U2), -big, big, -big, big)) + (kic_dumenleri() - mbox(X(U2), 200, -big, big, -big, big))
+    kic = (g ^ mbox(X(UE) - 1, X(U2), -big, big, -big, big)) + kuyruk() + (kic_dumenleri() - mbox(X(U2), 200, -big, big, -big, big))
 
     on -= socketx(KAMA, X(U1), KAMA_L + 0.2, 1)
     arka -= socketx(KAMA, X(U1), KAMA_L + 0.2, -1)
     arka -= socketx(PIM, X(U2), PIM_L + 0.25, 1)
     kic += pinx(PIM, X(U2) - CH, X(U2) + PIM_L)
-    kic -= socketx(PPIM, X(UE), PPIM_L + 0.3, 1)
+    kic -= socketx(PPIM, X(UK), PPIM_L + 0.3, 1)
 
     yel, yboya = yelken()
     st, sboya = stand()

@@ -28,11 +28,11 @@ Yelkenin yeri ve biçimi, dümenler, güverte ve diğer bütün oranlar fotoğra
 |---|---|---|---|---|
 | `1_on_govde.stl` | gövdenin ön kısmı | kesit yüzü tablada, burun yukarı | 23 × 18 × 102,9 | siyaha yakın |
 | `2_arka_govde.stl` | gövdenin arka kısmı | kesit yüzü tablada, kıç yukarı | 23 × 18 × 62,9 | siyaha yakın |
-| `3_kic_dumenleri.stl` | kıç konisi ve dört dümen | arka ucu tablada, pim yukarı | 22,6 × 24,6 × 27,4 | siyaha yakın |
+| `3_kic_dumenleri.stl` | kıç konisi ve dört dümen | arka ucu tablada, pim yukarı | 22,6 × 24,6 × 29,4 | siyaha yakın |
 | `4_yelken.stl` | yelken ve direkler | tabanı tablada | 42,6 × 7,8 × 31,1 | siyaha yakın, direkler siyah |
 | `5_bas_dumen_iskele.stl` | baş yatay dümen | yatık | 6,6 × 6,9 × 1,2 | siyaha yakın |
 | `6_bas_dumen_sancak.stl` | baş yatay dümen | yatık | 6,6 × 6,9 × 1,2 | siyaha yakın |
-| `7_pervane.stl` | pervane | kanatlar tablada, pim yukarı | 10,6 × 10,6 × 8,9 | bronz ya da siyah |
+| `7_pervane.stl` | pervane | kanatlar tablada, pim yukarı | 10,4 × 10,5 × 6,9 | bronz ya da siyah |
 | `8_kama.stl` | iki gövde parçasını hizalayan kama | geniş yüzü tablada | 10 × 8,8 × 5,6 | herhangi |
 | `9_stand.stl` | iki ayaklı beşik stand | tabanı tablada | 118 × 36 × 15 | siyah ya da ahşap rengi |
 
@@ -40,7 +40,7 @@ Yelkenin yeri ve biçimi, dümenler, güverte ve diğer bütün oranlar fotoğra
 
 0,4 mm uç, 0,12 mm katman, 3 çevre, %15 dolgu, destek yok.
 Gövde parçaları dik basılır. `1_on_govde`, `2_arka_govde` ve `3_kic_dumenleri` için 5 mm kenar (brim) kullanın; kıç parçasının tablaya değen yüzü küçüktür.
-Direkler 1,1–1,7 mm çapındadır, yelkeni yavaş basın ve ikinci bir parçayla birlikte basarak katmanlara soğuma süresi verin.
+Direkler 1–2,9 mm çapındadır, yelkeni yavaş basın ve ikinci bir parçayla birlikte basarak katmanlara soğuma süresi verin.
 En büyük parça 102,9 mm yüksekliktedir; bütün parçalar A1 mini ve Ender-3 V3 SE tablasına sığar.
 OrcaSlicer ile iki yazıcının profillerinde dilimlendi, "floating" uyarısı çıkmadı. Toplam süre yaklaşık 5 saat, filament yaklaşık 37 g.
 Maket henüz basılarak denenmedi. Geçmeler sıkı gelirse pim kenarlarını hafifçe zımparalayın.
@@ -81,9 +81,10 @@ Törenlerde yelkene ve buruna asılan bayraklar geçicidir, modellenmedi.
 
 - Su altı kısmı yalnız havuz ve hangar fotoğraflarında kısmen görünüyor. Kızak ayakları alt bordayı kapatıyor; yan sonar dizisi gibi bir çıkıntı seçilemediği için yapılmadı.
 - Kıç dümenleri artı (+) biçiminde yapıldı. PİRİREİS'in suda çekilmiş fotoğraflarında yalnız üst dümenin ucu görünüyor. Yatay ve alt dümenlerin biçimi, bir tersane fotoğrafındaki uzaktan görünüş ile aynı tasarım ailesinden Type 214 fotoğraflarına dayanıyor.
-- Pervane geneldir. Törenlerde ve havuzda örtülü olduğu için biçimi araştırılmadı; yedi düz kanat ve silindir göbek konuldu.
+- Pervane temsilidir. Gerçek geminin pervanesinden ölçülüp kopyalanmadı; yedi orak biçimli, hafif burulmuş kanat ve konik göbekten oluşan genel bir denizaltı pervanesi desteksiz basılacak şekilde çizildi.
+- Kıç konisi, pervaneyle arada kısa bir boşluk kalsın diye dümenlerle birlikte yaklaşık 2 mm uzun tutuldu; toplam boy değişmedi.
 - Yelkenin, baş dümenlerin yeri ve boyu perspektifli fotoğraflardan tahmin edildi; birkaç metrelik hata olabilir.
-- Üç direğin sayısı ve boyu seyir fotoğraflarına göre yaklaşıktır. Hangisinin periskop veya anten olduğu ayırt edilmedi.
+- Dört direğin sayısı, boyu ve kalınlığı seyir fotoğraflarına göre yaklaşıktır. Hangisinin periskop veya anten olduğu ayırt edilmedi.
 - Güvertedeki kapakların, babaların, delik gruplarının ve sac ek yerlerinin sayısı ve yeri yaklaşıktır.
 - Kıç üstündeki iki yarık ile baştaki yuvarlak ağız fotoğraflarda görüldü, ölçüleri tahmindir.
 - Type 214 (Yunan ve Güney Kore gemileri) fotoğrafları yalnız genel siluet ve kıç düzeni için kullanıldı.
