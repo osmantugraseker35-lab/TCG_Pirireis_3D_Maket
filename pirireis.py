@@ -232,6 +232,24 @@ def bas_dumen_yuvasi(s):
     return mbox(X(DU1) - CL, X(DU0) + CL, y0, y1, Z(DZ) - DT / 2 - CL, Z(DZ) + DT / 2 + CL)
 
 
+def dumen_agzi_bolgesi(s, pay=0.0):
+    """Yuva ustunde 1 mm derinlige kadar acilan bolge; duz yuzle, ince dudak kalmasin."""
+    yd = half_width((DU0 + DU1) / 2, DZ) * K - 1.0 - pay
+    return mbox(X(17.3), X(14.1), *sorted([s * yd, s * (yd + 4)]), Z(DZ) + DT / 2 + CL - .001, Z(DECK))
+
+
+def dumen_agzi():
+    """Yalniz on govdeden cikar; govde() icinde yapilirsa arka yarinin ucgenleri de degisiyor."""
+    kabuk = loft(-0.5 / K) - loft(0.40 / K)
+    alt = kabuk ^ (box(14.1, 17.3, -5, 0, 2.43, 2.46) + box(14.1, 17.3, 0, 5, 2.43, 2.46))     # alt dudak 0,6
+    return union([alt, dumen_agzi_bolgesi(1), dumen_agzi_bolgesi(-1)])
+
+
+def dumen_agzi_boyasi():
+    alt = box(14.1, 17.3, -5, 0, 2.43, 2.46) + box(14.1, 17.3, 0, 5, 2.43, 2.46)
+    return "koyu", (loft(-0.5 / K) - loft(0.95 / K)) ^ union([alt, dumen_agzi_bolgesi(1, .1), dumen_agzi_bolgesi(-1, .1)])
+
+
 def yelken_ayak(d, z0, z1):
     c = poly([(X(u), y * K) for u, y in YP])
     return grow(c, d).extrude(z1 - z0).translate([0, 0, z0])
@@ -470,7 +488,7 @@ def build():
     g -= union([yuva, bas_dumen_yuvasi(1), bas_dumen_yuvasi(-1), stand_yuvasi()])
 
     big = 40.0
-    on = g ^ mbox(X(U1), X(-3), -big, big, -big, big)
+    on = (g ^ mbox(X(U1), X(-3), -big, big, -big, big)) - dumen_agzi()
     arka = g ^ mbox(X(U2), X(U1), -big, big, -big, big)
     kic = (g ^ mbox(X(UE) - 1, X(U2), -big, big, -big, big)) + kuyruk() + (kic_dumenleri() - mbox(X(U2), 200, -big, big, -big, big))
 
@@ -489,7 +507,7 @@ def build():
     parts = {"1_on_govde": on, "2_arka_govde": arka, "3_kic_dumenleri": kic, "4_yelken": yel,
              "5_bas_dumen_iskele": dumen, "6_bas_dumen_sancak": bas_dumen(-1), "7_pervane": perv, "8_kama": kama,
              "9_stand": st}
-    paint = {"1_on_govde": gboya, "2_arka_govde": gboya, "3_kic_dumenleri": gboya, "4_yelken": yboya, "9_stand": sboya}
+    paint = {"1_on_govde": gboya + [dumen_agzi_boyasi()], "2_arka_govde": gboya, "3_kic_dumenleri": gboya, "4_yelken": yboya, "9_stand": sboya}
     base = dict.fromkeys(parts, "govde")
     base["7_pervane"] = "bronz"
     base["9_stand"] = "stand"
