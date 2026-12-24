@@ -39,9 +39,9 @@ Yelkenin yeri ve biçimi, dümenler, güverte ve diğer bütün oranlar fotoğra
 ## Baskı ayarı
 
 0,4 mm uç, 0,12 mm katman, 3 çevre, %15 dolgu, destek yok.
-Gövde parçaları dik basılır. `1_on_govde`, `2_arka_govde` ve `3_kic_dumenleri` için 5 mm kenar (brim) kullanın; kıç parçasının tablaya değen yüzü küçüktür.
+Gövde parçaları dik basılır. `1_on_govde`, `2_arka_govde` ve `3_kic_dumenleri` için 5 mm kenar (brim) kullanın; kıç parçasının tablaya değen yüzü küçüktür. Yelken tabanının yaklaşık dört katı yükseklikte olduğu için onda da kenar kullanın.
 Direkler 1–2,9 mm çapındadır, yelkeni yavaş basın ve ikinci bir parçayla birlikte basarak katmanlara soğuma süresi verin.
-En büyük parça 102,9 mm yüksekliktedir; bütün parçalar A1 mini ve Ender-3 V3 SE tablasına sığar.
+En yüksek parça 102,9 mm'dir, en uzun parça 118 mm'lik standdır; bütün parçalar A1 mini ve Ender-3 V3 SE tablasına sığar.
 OrcaSlicer ile iki yazıcının profillerinde dilimlendi, "floating" uyarısı çıkmadı. Toplam süre yaklaşık 5 saat, filament yaklaşık 37 g.
 Maket henüz basılarak denenmedi. Geçmeler sıkı gelirse pim kenarlarını hafifçe zımparalayın.
 
