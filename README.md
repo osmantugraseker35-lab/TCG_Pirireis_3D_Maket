@@ -1,5 +1,7 @@
 # TCG PİRİREİS (S-330) – 1:350 3D baskı maketi
 
+> **Baskı öncesi** · [Güncel parça ayarları ve 3MF dosyaları](BASKI.md). Aşağıdaki yön, destek veya kenarlık önerileri farklıysa güncel tabloyu kullanın.
+
 > **Uyarı:** Kişisel, hayran yapımı bir maket çalışmasıdır. Deniz Kuvvetleri, SSB, Gölcük Tersanesi, STM, TKMS veya başka bir kurumla bağlantısı yoktur.
 > Gerçek geminin birebir kopyası değildir. Teknik veri veya referans olarak kullanılmamalıdır.
 
