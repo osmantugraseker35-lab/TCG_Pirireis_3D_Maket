@@ -122,7 +122,8 @@ def section(u, d=0.0):
     pts = [(hw * np.cos(a), np.sin(a) * (min(hw, zt) if np.sin(a) > 0 else -zb)) for a in t]
     for s in (1, -1):                                       # ust bina (casing)
         a, b, c = (float(np.interp(u, [2.0, 12.0], v)) for v in ((0.92, 0.76), (0.84, 0.62), (0.66, 0.48)))   # basta dolgun
-        pts += [(s * hw * a, zt - 1.75), (s * hw * b, zt - 0.40), (s * hw * c, zt)]
+        ek = [(s * hw * a, zt - 1.75), (s * hw * b, zt - 0.40), (s * hw * c, zt)]
+        pts += [p for p in ek if u > 1 or p[1] >= zb]   # burun ucunda govde altina sarkan yaprak olmasin
     # omuzlari yuvarlat
     r = min(0.9, 0.42 * hw, 0.3 * (zt - zb))
     cs = CrossSection.hull_points(np.array(pts)).offset(-r, JoinType.Round, 2.0, 96).offset(r, JoinType.Round, 2.0, 96)
